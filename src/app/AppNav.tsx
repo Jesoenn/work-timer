@@ -18,8 +18,9 @@ export function AppNav() {
             end={item.to === "/"}
             className={({ isActive }) =>
               cn(
-                "rounded-sm px-2.5 py-1 text-sm text-muted-foreground hover:bg-background/60 hover:text-foreground",
-                isActive && "bg-background font-medium text-foreground hover:bg-background",
+                "rounded-sm px-2.5 py-1 text-sm text-muted-foreground outline-none transition-colors hover:bg-background hover:text-foreground active:bg-card active:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50",
+                isActive &&
+                  "bg-card text-foreground hover:bg-card active:bg-card",
               )
             }
           >

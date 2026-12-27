@@ -5,7 +5,7 @@ import { useWindowChrome } from "@/features/window/useWindowChrome";
 import { cn } from "@/lib/utils";
 
 const captionButtonClass =
-  "inline-flex h-8 w-[46px] shrink-0 items-center justify-center text-foreground outline-none hover:bg-muted";
+  "inline-flex h-8 w-[46px] shrink-0 items-center justify-center text-foreground outline-none transition-colors hover:bg-muted active:bg-accent focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset";
 
 export function TitleBar() {
   const { isAlwaysOnTop, toggleAlwaysOnTop } = useAlwaysOnTop();
@@ -19,7 +19,7 @@ export function TitleBar() {
     >
       <span
         data-tauri-drag-region
-        className="flex items-center px-3 text-sm"
+        className="flex items-center px-3 text-sm font-medium"
       >
         Pracomierz
       </span>
@@ -31,7 +31,7 @@ export function TitleBar() {
       >
         <button
           type="button"
-          className={captionButtonClass}
+          className={cn(captionButtonClass, isAlwaysOnTop && "bg-muted")}
           aria-label="Zawsze na wierzchu"
           aria-pressed={isAlwaysOnTop}
           onClick={() => {
@@ -39,7 +39,7 @@ export function TitleBar() {
           }}
         >
           <Pin
-            className={cn("size-3.5", isAlwaysOnTop && "fill-current")}
+            className={cn("size-4", isAlwaysOnTop && "fill-current")}
             strokeWidth={1.25}
           />
         </button>
@@ -53,7 +53,7 @@ export function TitleBar() {
         >
           <svg
             viewBox="0 0 10 10"
-            className="size-2.5"
+            className="size-3"
             aria-hidden="true"
           >
             <path d="M0 5h10" stroke="currentColor" strokeWidth="1" />
@@ -67,14 +67,14 @@ export function TitleBar() {
           onClick={toggleCompact}
         >
           {isCompact ? (
-            <Maximize2 className="size-3.5" strokeWidth={1.25} />
+            <Maximize2 className="size-4" strokeWidth={1.25} />
           ) : (
-            <Minimize2 className="size-3.5" strokeWidth={1.25} />
+            <Minimize2 className="size-4" strokeWidth={1.25} />
           )}
         </button>
         <button
           type="button"
-          className="inline-flex h-8 w-[46px] shrink-0 items-center justify-center text-foreground outline-none hover:bg-destructive hover:text-primary-foreground"
+          className="inline-flex h-8 w-[46px] shrink-0 items-center justify-center text-foreground outline-none transition-colors hover:bg-destructive hover:text-primary-foreground active:bg-destructive/90 active:text-primary-foreground focus-visible:bg-destructive focus-visible:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
           aria-label="Zamknij"
           onClick={() => {
             void close();
@@ -82,13 +82,13 @@ export function TitleBar() {
         >
           <svg
             viewBox="0 0 10 10"
-            className="size-2.5"
+            className="size-3"
             aria-hidden="true"
           >
             <path
               d="M1 1l8 8M9 1L1 9"
               stroke="currentColor"
-              strokeWidth="1"
+              strokeWidth="0.75"
             />
           </svg>
         </button>
